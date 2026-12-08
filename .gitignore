@@ -1,0 +1,14 @@
+# Unused vendored dependency (AGPL, has its own .git)
+vendor/
+
+# Build artifacts
+*.zip
+
+# Personal reference images
+WhatsApp Image *.jpeg
+
+# OS / cache / local tooling
+.DS_Store
+__pycache__/
+*.pyc
+.claude/

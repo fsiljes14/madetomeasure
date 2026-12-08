@@ -1,0 +1,218 @@
+{
+ "men-elbow-regular-long": {
+  "q34": "R",
+  "side": "R"
+ },
+ "men-elbow-regular-regular": {
+  "q34": "L",
+  "side": "R"
+ },
+ "men-elbow-regular-short": {
+  "q34": "L",
+  "side": "R"
+ },
+ "men-elbow-relaxed-long": {
+  "q34": "L",
+  "side": "R"
+ },
+ "men-elbow-relaxed-regular": {
+  "q34": "L",
+  "side": "L"
+ },
+ "men-elbow-relaxed-short": {
+  "q34": "L",
+  "side": "R"
+ },
+ "men-elbow-slim-long": {
+  "q34": "L",
+  "side": "L"
+ },
+ "men-elbow-slim-regular": {
+  "q34": "R",
+  "side": "R"
+ },
+ "men-elbow-slim-short": {
+  "q34": "R",
+  "side": "R"
+ },
+ "men-long-regular-long": {
+  "q34": "L",
+  "side": "R"
+ },
+ "men-long-regular-regular": {
+  "q34": "R",
+  "side": "R"
+ },
+ "men-long-regular-short": {
+  "q34": "R",
+  "side": "R"
+ },
+ "men-long-relaxed-long": {
+  "q34": "L",
+  "side": "R"
+ },
+ "men-long-relaxed-regular": {
+  "q34": "R",
+  "side": "L"
+ },
+ "men-long-relaxed-short": {
+  "q34": "L",
+  "side": "L"
+ },
+ "men-long-slim-long": {
+  "q34": "L",
+  "side": "R"
+ },
+ "men-long-slim-regular": {
+  "q34": "L",
+  "side": "R"
+ },
+ "men-long-slim-short": {
+  "q34": "L",
+  "side": "R"
+ },
+ "men-short-regular-long": {
+  "q34": "R",
+  "side": "R"
+ },
+ "men-short-regular-regular": {
+  "q34": "R",
+  "side": "R"
+ },
+ "men-short-regular-short": {
+  "q34": "L",
+  "side": "R"
+ },
+ "men-short-relaxed-long": {
+  "q34": "R",
+  "side": "R"
+ },
+ "men-short-relaxed-regular": {
+  "q34": "L",
+  "side": "R"
+ },
+ "men-short-relaxed-short": {
+  "q34": "L",
+  "side": "L"
+ },
+ "men-short-slim-long": {
+  "q34": "L",
+  "side": "R"
+ },
+ "men-short-slim-regular": {
+  "q34": "R",
+  "side": "R"
+ },
+ "men-short-slim-short": {
+  "q34": "R",
+  "side": "R"
+ },
+ "women-elbow-regular-long": {
+  "q34": "L",
+  "side": "R"
+ },
+ "women-elbow-regular-regular": {
+  "q34": "L",
+  "side": "R"
+ },
+ "women-elbow-regular-short": {
+  "q34": "L",
+  "side": "R"
+ },
+ "women-elbow-relaxed-long": {
+  "q34": "R",
+  "side": "R"
+ },
+ "women-elbow-relaxed-regular": {
+  "q34": "L",
+  "side": "L"
+ },
+ "women-elbow-relaxed-short": {
+  "q34": "R",
+  "side": "R"
+ },
+ "women-elbow-slim-long": {
+  "q34": "R",
+  "side": "R"
+ },
+ "women-elbow-slim-regular": {
+  "q34": "L",
+  "side": "R"
+ },
+ "women-elbow-slim-short": {
+  "q34": "L",
+  "side": "L"
+ },
+ "women-long-regular-long": {
+  "q34": "L",
+  "side": "R"
+ },
+ "women-long-regular-regular": {
+  "q34": "R",
+  "side": "R"
+ },
+ "women-long-regular-short": {
+  "q34": "L",
+  "side": "R"
+ },
+ "women-long-relaxed-long": {
+  "q34": "R",
+  "side": "R"
+ },
+ "women-long-relaxed-regular": {
+  "q34": "L",
+  "side": "R"
+ },
+ "women-long-relaxed-short": {
+  "q34": "L",
+  "side": "R"
+ },
+ "women-long-slim-long": {
+  "q34": "L",
+  "side": "R"
+ },
+ "women-long-slim-regular": {
+  "q34": "R",
+  "side": "R"
+ },
+ "women-long-slim-short": {
+  "q34": "L",
+  "side": "L"
+ },
+ "women-short-regular-long": {
+  "q34": "L",
+  "side": "R"
+ },
+ "women-short-regular-regular": {
+  "q34": "L",
+  "side": "R"
+ },
+ "women-short-regular-short": {
+  "q34": "R",
+  "side": "R"
+ },
+ "women-short-relaxed-long": {
+  "q34": "R",
+  "side": "R"
+ },
+ "women-short-relaxed-regular": {
+  "q34": "R",
+  "side": "R"
+ },
+ "women-short-relaxed-short": {
+  "q34": "R",
+  "side": "R"
+ },
+ "women-short-slim-long": {
+  "q34": "R",
+  "side": "R"
+ },
+ "women-short-slim-regular": {
+  "q34": "R",
+  "side": "R"
+ },
+ "women-short-slim-short": {
+  "q34": "L",
+  "side": "R"
+ }
+}
