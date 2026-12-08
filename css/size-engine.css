@@ -93,3 +93,24 @@
   .np-table { font-size: 13px; }
   .np-table th, .np-table td { padding: 6px 5px; }
 }
+
+/* ---- 3D size space ---- */
+.engine-view { justify-self: start; }
+.engine-flat { display: grid; gap: 24px; }
+.engine-flat[hidden], .np-box[hidden] { display: none; }
+.sc-svg { cursor: grab; }
+.sc-svg:active { cursor: grabbing; }
+.sc-frame { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
+.sc-face { stroke: var(--ink-2); stroke-width: .5; fill-opacity: .55; cursor: pointer; transition: fill .15s; }
+.sc-face.w0 { fill: #EFE8DA; } .sc-face.w1 { fill: #E3D9C4; } .sc-face.w2 { fill: #D5C9B0; }
+.sc-face.c1 { fill-opacity: .7; }
+.sc-face.lat { filter: brightness(.94); } .sc-face.fr { filter: brightness(.88); }
+.sc-face:hover { fill: #F7E3D9; }
+.sc-face.sel { fill: #F2D2C8; fill-opacity: .8; }
+.sc-sel { stroke: var(--red); stroke-width: 1.6; pointer-events: none; }
+.sc-sel-l { font-family: var(--display); font-size: 15px; fill: var(--red); pointer-events: none; }
+.sc-plumb { stroke: var(--red); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+.sc-shadow { fill: var(--red); opacity: .25; pointer-events: none; }
+.sc-svg text { pointer-events: none; }
+.sc-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sc-views button { padding: 0 10px; min-height: 30px; font-size: 12px; }

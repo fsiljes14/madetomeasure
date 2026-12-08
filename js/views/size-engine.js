@@ -15,6 +15,7 @@ Views.sizeEngine = root => {
     you: Sizing.fromProfile(profileM),
     fit: FITS[draft?.fit?.ease] ? draft.fit.ease : 'regular',
     active: null, sizes: [], sel: 1,
+    view: SizeCube.initialView(), mode: 'cube',
   };
   const recompute = () => { st.sizes = POPULATION.map(p => Sizing.sizeFor(p, st.grid)); };
   recompute();
@@ -50,6 +51,17 @@ Views.sizeEngine = root => {
 
         <div class="engine-grid">
           <div class="engine-left">
+            <div class="segmented engine-view" id="eview"><button data-v="cube" class="on">3D</button><button data-v="flat">Flat · edit bands</button></div>
+            <div class="np-box" id="ecubebox">
+              <div class="np-box-h"><span>Back × waist × biceps</span>
+                <span class="engine-legend"><i class="lg-dot"></i>Customer <i class="lg-you"></i>You</span></div>
+              <svg id="ecube" class="sm-svg sc-svg" viewBox="0 0 ${SizeCube.W} ${SizeCube.H}" aria-label="Size space: back width, waist and biceps in 3D"></svg>
+              <div class="sc-foot">
+                <p class="np-cap">Drag to turn the space. Click a block to inspect it.</p>
+                <div class="segmented sc-views" id="ecam">${['iso', 'front', 'side', 'top'].map(k => `<button data-v="${k}">${k === 'iso' ? '3D' : k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div>
+              </div>
+            </div>
+            <div class="engine-flat" id="eflat" hidden>
             <div class="np-box">
               <div class="np-box-h"><span>Back width × waist</span>
                 <span class="engine-legend"><i class="lg-dot"></i>Customer <i class="lg-you"></i>You</span></div>
@@ -59,6 +71,7 @@ Views.sizeEngine = root => {
             <div class="np-box">
               <div class="np-box-h"><span>Biceps</span><span class="faint">Standard and strong arm, per back band</span></div>
               <svg id="estrips" class="sm-svg" viewBox="0 0 ${SizeMap.W} ${SizeMap.stripsHeight}" aria-label="Biceps bands per back band"></svg>
+            </div>
             </div>
           </div>
           <aside class="engine-right">
@@ -100,7 +113,8 @@ Views.sizeEngine = root => {
       </div>
     </section>`;
 
-  const mapSvg = $('#emap', root), stripSvg = $('#estrips', root);
+  const mapSvg = $('#emap', root), stripSvg = $('#estrips', root), cubeSvg = $('#ecube', root);
+  const drawCube = () => { cubeSvg.innerHTML = SizeCube.render(st); };
 
   function renderSel() {
     const b = Sizing.bandsOf(st.sel), g = st.grid, mine = Sizing.sizeFor(st.you, g);
@@ -161,8 +175,8 @@ Views.sizeEngine = root => {
   function draw(full) {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
-      mapSvg.innerHTML = SizeMap.map(st);
-      stripSvg.innerHTML = SizeMap.strips(st);
+      if (st.mode === 'cube') drawCube();
+      else { mapSvg.innerHTML = SizeMap.map(st); stripSvg.innerHTML = SizeMap.strips(st); }
       renderSel();
       if (full) { renderTable(); renderFine(); }
     });
@@ -183,6 +197,18 @@ Views.sizeEngine = root => {
   };
   SizeMap.bindDrag(mapSvg, 'map', handlers);
   SizeMap.bindDrag(stripSvg, 'strips', handlers);
+  SizeCube.bind(cubeSvg, st.view, { onPick: handlers.onPick, onChange: drawCube });
+
+  // 3D view vs. the flat views where band edges can be dragged.
+  $('#eview', root).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st.mode = b.dataset.v;
+    $$('#eview button', root).forEach(x => x.classList.toggle('on', x === b));
+    $('#ecubebox', root).hidden = st.mode !== 'cube';
+    $('#eflat', root).hidden = st.mode !== 'flat';
+    draw(false);
+  });
+  $('#ecam', root).addEventListener('click', e => { const b = e.target.closest('button'); if (b) SizeCube.animateTo(st.view, b.dataset.v, drawCube); });
 
   $('#etable tbody', root).addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr) handlers.onPick(+tr.dataset.size); });
   $('#efit', root).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.fit = b.dataset.v; renderGarment(); } });
