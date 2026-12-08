@@ -2,12 +2,15 @@
  * waist (y, up) and biceps (z, depth). Orthographic projection drawn in plain SVG.
  * Drag to rotate; a click without dragging on a block reports onPick(sizeNo). */
 const SizeCube = (() => {
-  const { RANGES, BACK_NAMES, WAIST_NAMES, POPULATION } = Sizing;
-  const W = 800, H = 540, CX = W / 2, CY = H / 2 + 6, S = 150;
-  const SPAN = { back: 1.25, waist: 0.95, biceps: 0.8 }; // half-length of each axis in model units
+  const { BACK_NAMES, WAIST_NAMES, POPULATION } = Sizing;
+  const W = 900, H = 560, CX = W / 2, CY = H / 2 - 30, S = 172;
+  // Drawn domain: tight around the default grid and the population (cm), so the
+  // blocks fill the frame. Narrower than Sizing.RANGES, which only limits dragging.
+  const RANGES = { back: [36, 59], waist: [62, 136], biceps: [23, 45] };
+  const SPAN = { back: 1.25, waist: 0.85, biceps: 0.8 }; // half-length of each axis in model units
   const PI2 = Math.PI / 2;
   // Preset cameras [yaw, pitch]. Front = the flat back × waist map, side = biceps × waist.
-  const VIEWS = { iso: [-0.62, 0.42], front: [0, 0], side: [PI2, 0], top: [0, PI2] };
+  const VIEWS = { iso: [-0.62, 0.36], front: [0, 0], side: [PI2, 0], top: [0, PI2] };
 
   const f1 = v => v.toFixed(1);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -44,9 +47,10 @@ const SizeCube = (() => {
     const tick = (p, label, cls = 'sm-tick') => { const [x, y] = proj(p, v); return `<text class="${cls}" x="${f1(x)}" y="${f1(y)}" text-anchor="middle" dy="4">${label}</text>`; };
     const [b0, b1] = RANGES.back, [w0, w1] = RANGES.waist, [c0, c1] = RANGES.biceps;
     const off = 0.12; // push tick labels just outside the frame
-    for (let t = 35; t <= 60; t += 5) out += tick([norm('back', t), lo[1] - off, hi[2] + off], t);
-    for (let t = 60; t <= 140; t += 20) out += tick([lo[0] - off, norm('waist', t), hi[2] + off], t);
-    for (let t = 25; t <= 45; t += 5) out += tick([hi[0] + off, lo[1] - off, norm('biceps', t)], t);
+    const ticks = (k, step) => { const r = []; for (let t = Math.ceil(RANGES[k][0] / step) * step; t <= RANGES[k][1]; t += step) r.push(t); return r; };
+    ticks('back', 5).forEach(t => { out += tick([norm('back', t), lo[1] - off, hi[2] + off], t); });
+    ticks('waist', 20).forEach(t => { out += tick([lo[0] - off, norm('waist', t), hi[2] + off], t); });
+    ticks('biceps', 5).forEach(t => { out += tick([hi[0] + off, lo[1] - off, norm('biceps', t)], t); });
     out += tick(pt(b1, w0, c1).map((q, i) => q + [0.05, -0.32, 0.25][i]), 'BACK WIDTH →', 'sm-axis');
     out += tick(pt(b0, w1, c1).map((q, i) => q + [-0.1, 0.16, 0.1][i]), '↑ WAIST', 'sm-axis');
     out += tick(pt(b1, w0, c0).map((q, i) => q + [0.25, -0.22, -0.1][i]), 'BICEPS →', 'sm-axis');
@@ -83,8 +87,8 @@ const SizeCube = (() => {
     if (selBox) {
       const c = corners(selBox.lo, selBox.hi).map(p => proj(p, v));
       outline = BOX_EDGES.map(([a, b]) => `<line class="sc-sel" x1="${f1(c[a][0])}" y1="${f1(c[a][1])}" x2="${f1(c[b][0])}" y2="${f1(c[b][1])}"/>`).join('');
-      const [lx, ly] = proj([selBox.lo[0], selBox.hi[1], selBox.hi[2]], v);
-      outline += `<text class="sc-sel-l" x="${f1(lx)}" y="${f1(ly - 8)}">${BACK_NAMES[selBox.b]}-${WAIST_NAMES[selBox.w][0]}${selBox.c ? '+' : ''}</text>`;
+      const [lx, ly] = proj([selBox.hi[0], selBox.hi[1], selBox.lo[2]], v);
+      outline += `<text class="sc-sel-l" x="${f1(lx + 6)}" y="${f1(ly - 6)}">${BACK_NAMES[selBox.b]}-${WAIST_NAMES[selBox.w][0]}${selBox.c ? '+' : ''}</text>`;
     }
 
     // Customers, far to near; nearer dots are drawn a little larger for depth.
@@ -101,7 +105,8 @@ const SizeCube = (() => {
     const you = `<line class="sc-plumb" x1="${f1(yx)}" y1="${f1(yy)}" x2="${f1(fx)}" y2="${f1(fy)}"/>
       <ellipse class="sc-shadow" cx="${f1(fx)}" cy="${f1(fy)}" rx="6" ry="2.4"/>
       <g class="sm-you"><circle cx="${f1(yx)}" cy="${f1(yy)}" r="8"/><circle cx="${f1(yx)}" cy="${f1(yy)}" r="2.6" class="core"/>
-      <text x="${f1(yx + 12)}" y="${f1(yy - 8)}">YOU</text></g>`;
+      <line class="sc-tag" x1="${f1(yx - 6)}" y1="${f1(yy - 6)}" x2="${f1(yx - 22)}" y2="${f1(yy - 22)}"/>
+      <text class="sc-you-l" x="${f1(yx - 25)}" y="${f1(yy - 25)}" text-anchor="end">YOU</text></g>`;
 
     return `${frame(v)}${blocks}${outline}${dots}${you}`;
   }
