@@ -67,7 +67,8 @@ Views.configurator = (root, param) => {
       showPhoto();
       $('#price').textContent = eur(UI.priceOf(d.fit));
       $('#stageTitle').textContent = `${color(d.color).name}${d.profile.name ? ' · ' + d.profile.name : ''}`;
-      $('#stageHint').textContent = d.step >= 2 ? `Cut to your ${d.profile.height} cm, ${d.profile.m.chest} cm chest` : 'Drag to turn · woven side label included';
+      const block = Sizing.sizeFor(Sizing.fromProfile(d.profile.m), Sizing.loadGrid());
+      $('#stageHint').textContent = d.step >= 2 ? `Size engine block ${block.code} · ${Sizing.FITS[d.fit.ease]?.name || 'Regular'} fit` : 'Drag to turn · woven side label included';
       updateNext();
     });
   }

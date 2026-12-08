@@ -11,7 +11,7 @@ Views.account = root => {
       <div class="acc-avatar">${p.name ? esc(p.name[0]).toUpperCase() : '·'}</div>
       <div class="acc-meta">
         <strong>${esc(p.name || 'Unnamed')}</strong>
-        <span class="muted small">${p.height} cm · ${p.weight} kg · chest ${p.m.chest} · waist ${p.m.waist}</span>
+        <span class="muted small">${p.height} cm · ${p.weight} kg · back ${p.m.shoulderToShoulder} · waist ${p.m.waist} · biceps ${p.m.biceps}</span>
       </div>
       <div class="acc-actions">
         <a class="btn" href="#/create/avatar-${p.id}">Use</a>

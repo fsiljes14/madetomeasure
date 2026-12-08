@@ -1,0 +1,95 @@
+/* ============ Size engine page ============ */
+.engine .np-cols { margin-bottom: 44px; }
+.engine-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.engine-left { display: grid; gap: 24px; }
+.engine-right { display: grid; gap: 16px; position: sticky; top: calc(var(--header-h) + 16px); }
+.np-box { border: 2px solid var(--ink); background: var(--surface); padding: 16px 18px; }
+.np-box-h {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  font-family: var(--label); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--rule);
+}
+.engine-legend { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.lg-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); opacity: .45; }
+.lg-you { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--red); margin-left: 8px; }
+.engine-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.engine-actions .btn { padding: 0 12px; }
+
+/* ---- SVG map ---- */
+.sm-svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
+.sm-bg { fill: rgba(27,24,20,.025); stroke: var(--line); }
+.sm-cell { stroke: var(--ink-2); stroke-width: .6; cursor: pointer; transition: fill .15s; }
+.sm-cell.w0 { fill: #EFE8DA; } .sm-cell.w1 { fill: #E3D9C4; } .sm-cell.w2 { fill: #D5C9B0; }
+.sm-cell:hover { fill: #F7E3D9; }
+.sm-cell.sel { fill: #F2D2C8; stroke: var(--red); stroke-width: 1.6; }
+.sm-cell-l { font-family: var(--label); font-size: 10px; letter-spacing: .08em; fill: var(--muted); pointer-events: none; }
+.sm-band { font-family: var(--display); font-size: 15px; fill: var(--ink); pointer-events: none; }
+.sm-tick { font-family: var(--label); font-size: 11px; fill: var(--muted); }
+.sm-axis { font-family: var(--label); font-size: 10px; letter-spacing: .14em; fill: var(--ink-2); }
+.sm-dot { fill: var(--ink); opacity: .38; pointer-events: none; }
+.sm-dot.sel { fill: var(--red); opacity: .9; }
+.sm-dot.out { fill: none; stroke: var(--ink); stroke-width: .8; opacity: .45; }
+.sm-edge { cursor: grab; }
+.sm-line { stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 5 3; transition: stroke .15s; }
+.sm-hit { stroke: transparent; stroke-width: 16; }
+.sm-edge:hover .sm-line, .sm-edge.on .sm-line { stroke: var(--red); stroke-width: 2.4; stroke-dasharray: none; }
+.sm-edge.on { cursor: grabbing; }
+.sm-you { pointer-events: none; }
+.sm-you circle { fill: none; stroke: var(--red); stroke-width: 2.4; }
+.sm-you circle.core { fill: var(--red); stroke: none; }
+.sm-you text { font-family: var(--display); font-size: 14px; fill: var(--red); }
+
+/* ---- Selected size card ---- */
+.sel-code { font-family: var(--display); font-size: 56px; line-height: 1; margin: 2px 0 4px; }
+.sel-label { font-style: italic; margin: 0 0 12px; color: var(--ink-2); }
+.sel-dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
+.sel-dl dt { font-family: var(--label); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); align-self: center; }
+.sel-dl dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---- Tables ---- */
+.engine-tables { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
+.engine-tables .segmented { margin-bottom: 14px; }
+.table-wrap { overflow-x: auto; }
+.np-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.np-table th {
+  font-family: var(--label); font-weight: 500; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  text-align: left; padding: 8px 8px; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.np-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); }
+.np-table .r { text-align: right; }
+#etable tbody tr { cursor: pointer; }
+#etable tbody tr:hover { background: rgba(179,38,30,.06); }
+.np-table tr.sel { background: rgba(179,38,30,.1); }
+.np-table tr.mine td:first-child { box-shadow: inset 4px 0 0 var(--red); font-weight: 700; }
+.bar { display: inline-block; height: 7px; background: var(--ink); opacity: .55; margin-right: 8px; vertical-align: middle; }
+.src { font-family: var(--label); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 1px 5px; margin-left: 6px; border: 1px solid currentColor; }
+.src.m { color: var(--red); }
+.src.d { color: var(--muted); }
+
+/* ---- Fine-tune ---- */
+.np-fine { margin-top: 44px; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.np-fine summary {
+  cursor: pointer; padding: 18px 0; list-style: none;
+  font-family: var(--display); text-transform: uppercase; font-size: 24px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;
+}
+.np-fine summary .faint { font-family: var(--label); font-size: 12px; letter-spacing: .12em; }
+.np-fine summary::-webkit-details-marker { display: none; }
+.fine-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; padding: 0 0 24px; }
+.fine-grid h4 { font-family: var(--label); text-transform: uppercase; letter-spacing: .1em; font-size: 12px; margin: 10px 0 6px; color: var(--red); }
+.fine-grid label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0; }
+.fine-grid input { width: 64px; height: 30px; text-align: right; border: 0; border-bottom: 1px solid var(--ink); background: transparent; font: inherit; }
+.fine-grid input:focus { outline: none; border-bottom-color: var(--red); }
+
+@media (max-width: 1000px) {
+  .engine-grid, .engine-tables { grid-template-columns: 1fr; }
+  .engine-right { position: static; grid-template-columns: 1fr 1fr; }
+  .engine-actions { grid-column: 1 / -1; }
+  .fine-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .engine-right { grid-template-columns: 1fr; }
+  .np-box { padding: 12px; }
+  .fine-grid { grid-template-columns: 1fr; }
+  .np-table { font-size: 13px; }
+  .np-table th, .np-table td { padding: 6px 5px; }
+}

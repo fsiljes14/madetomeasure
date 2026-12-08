@@ -43,7 +43,7 @@ const CfgSteps = (() => {
           `<button class="chip-btn ${pr.id === p.id ? 'on' : ''}" data-profile="${pr.id}">${esc(pr.name)}</button>`).join('')}</div>` : '';
       return `
         <h2>Let’s start with you</h2>
-        <p class="muted">From your height and weight we estimate all 17 measurements. You’ll fine-tune them next.</p>
+        <p class="muted">From your height and weight we pre-fill the three measures our size engine uses. You’ll check them with a tape next.</p>
         ${saved}
         <div class="input-row"><label for="pname">Profile name</label>
           <input class="input" id="pname" maxlength="24" value="${esc(p.name)}" placeholder="e.g. Me"></div>
@@ -75,23 +75,26 @@ const CfgSteps = (() => {
     render: d => {
       const m = d.profile.m;
       const valid = Measurements.required().filter(f => Measurements.isValid(f.key, m[f.key])).length;
-      const groups = Measurements.GROUPS.map((g, gi) => `
-        <details class="group" ${gi === 0 ? 'open' : ''}>
-          <summary>${g.label}</summary>
-          ${Measurements.FIELDS.filter(f => f.group === g.key).map(f => `
+      // Only the three measures the size engine uses; each shows its tape guide.
+      const fields = `
+        <div class="group open">
+          ${Measurements.FIELDS.map(f => `
             <div class="field" data-field="${f.key}">
               <label for="m-${f.key}">${f.label} <button type="button" class="help-btn" aria-label="How to measure">?</button></label>
               <div class="num"><input id="m-${f.key}" type="number" inputmode="decimal" step="0.5" value="${m[f.key] ?? ''}"
                 class="${m[f.key] !== undefined && !Measurements.isValid(f.key, m[f.key]) ? 'warn' : ''}"><span>${f.unit || 'cm'}</span></div>
               <p class="help">${f.help}</p>
             </div>`).join('')}
-        </details>`).join('');
+        </div>`;
       return `
-        <h2>Your measurements</h2>
-        <p class="muted">Tap <span class="help-inline">?</span> on any field to see how to measure it. Use a soft tape, snug but not tight. <span id="mcount">${valid}/17</span> ready.</p>
-        ${groups}`;
+        <h2>Three measures</h2>
+        <p class="muted">That is all we cut from. Use a soft tape, snug but not tight; tap <span class="help-inline">?</span> for how. <span id="mcount">${valid}/3</span> ready.</p>
+        ${fields}
+        <p class="small muted">Your block: <strong id="mblock"></strong> · <a class="link" href="#/size-engine">How we calculate it</a></p>`;
     },
     bind: (el, d, ctx) => {
+      const showBlock = () => { el.querySelector('#mblock').textContent = Sizing.sizeFor(Sizing.fromProfile(d.profile.m), Sizing.loadGrid()).label; };
+      showBlock();
       $$('.field', el).forEach(row => {
         const key = row.dataset.field, input = row.querySelector('input');
         row.querySelector('.help-btn').addEventListener('click', () => row.classList.toggle('show-help'));
@@ -102,9 +105,9 @@ const CfgSteps = (() => {
           const ok = Measurements.isValid(key, v);
           input.classList.toggle('warn', !ok && input.value !== '');
           if (ok) { d.profile.m[key] = v; d.profile.edited = true; ctx.change(); }
-          else if (input.value === '' && Measurements.field(key).optional) { delete d.profile.m[key]; ctx.change(); }
           const n = Measurements.required().filter(f => Measurements.isValid(f.key, d.profile.m[f.key])).length;
-          el.querySelector('#mcount').textContent = `${n}/17`;
+          el.querySelector('#mcount').textContent = `${n}/3`;
+          showBlock();
         });
       });
     },
@@ -116,7 +119,7 @@ const CfgSteps = (() => {
       const f = d.fit;
       return `
         <h2>Your fit</h2>
-        <p class="muted">Ease is added to your measurements — not to a size.</p>
+        <p class="muted">Ease is added to your measurements — not to a size. Slim +4, Regular +10, Relaxed +16 cm at the chest.</p>
         <div class="opt-block"><h4>Ease</h4>${seg('ease', f.ease, [['slim', 'Slim'], ['regular', 'Regular'], ['relaxed', 'Relaxed']])}</div>
         <div class="opt-block"><h4>Length</h4>${seg('length', f.length, [['short', 'Hip'], ['regular', 'Classic'], ['long', 'Long']])}</div>
         <div class="opt-block"><h4>Sleeve</h4>${seg('sleeve', f.sleeve, [['short', 'Short'], ['elbow', 'Elbow'], ['long', 'Long · +€10']])}</div>
@@ -144,7 +147,7 @@ const CfgSteps = (() => {
       const rows = [
         ['Colour', c.name], ['Fit profile', `${esc(p.name || 'Unnamed')} · ${p.height} cm`],
         ['Ease', LABELS.ease[f.ease]], ['Length', LABELS.length[f.length]], ['Sleeve', LABELS.sleeve[f.sleeve]],
-        ['Neckline', 'Crew neck'], ['Label', 'Woven side label · included'], ['Measurements', '17 of 17 · Bibi pattern'],
+        ['Neckline', 'Crew neck'], ['Label', 'Woven side label · included'], ['Measurements', `3 of 3 · block ${Sizing.sizeFor(Sizing.fromProfile(p.m), Sizing.loadGrid()).code}`],
       ];
       return `
         <h2>Here’s yours</h2>

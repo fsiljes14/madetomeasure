@@ -6,7 +6,7 @@ const UI = (() => {
     { key: 'tobacco', name: 'Tobacco', desc: 'Warm brown', hex: '#946A48', photo: 'assets/models/tobacco-man.jpg' },
     { key: 'sage', name: 'Sage', desc: 'Grey-green', hex: '#8E978A', photo: 'assets/models/sage-woman.jpg' },
   ];
-  const BASE_PRICE = 95;
+  const BASE_PRICE = 49;
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -14,14 +14,17 @@ const UI = (() => {
   const eur = n => new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // The ruler mark embossed on the box: nine upright strokes, long–short–mid–short–long.
+  /* The mark: a tape measure (nine ticks, long–short–mid–short–long) whose last tick
+   * runs into a thread that loops once and passes through the eye of a needle. */
   function logo() {
     const ticks = [28, 12, 11, 11, 19, 11, 11, 12, 28];
     const lines = ticks.map((h, i) => {
       const x = 2 + i * 9;
       return `<line x1="${x}" y1="30" x2="${x}" y2="${30 - h}" />`;
     }).join('');
-    return `<svg viewBox="0 0 78 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">${lines}</svg>`;
+    const thread = '<path class="logo-thread" d="M74 30 C76 36 88 37 92 28 C95 21 89 17 86 22 C83 27 92 30 100 23" stroke-width="1.2"/>';
+    const needle = '<path d="M97 26 L124 6" stroke-width="1.6"/><ellipse cx="99.5" cy="24.2" rx="2.6" ry=".9" transform="rotate(-36 99.5 24.2)" stroke-width="1"/>';
+    return `<svg viewBox="0 0 128 38" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">${lines}${thread}${needle}</svg>`;
   }
 
   // Flat-lay t-shirt illustration with the woven side label (brand mark) at the hem.

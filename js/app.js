@@ -8,6 +8,8 @@
     bag: Views.cart,
     checkout: Views.checkout,
     order: Views.confirmation,
+    'size-engine': Views.sizeEngine,
+    manifesto: Views.manifesto,
   };
   let cleanup = null;
 
@@ -20,6 +22,7 @@
     window.scrollTo(0, 0);
     cleanup = view(root, param && decodeURIComponent(param));
     document.body.dataset.route = path || 'home';
+    document.querySelectorAll('.nav-main a').forEach(a => a.classList.toggle('on', a.dataset.route === (path || 'home')));
     pendingScroll && scrollToSection(pendingScroll);
     pendingScroll = null;
   }
@@ -47,6 +50,8 @@
 
   $('#brandLogo').innerHTML = UI.logo();
   $('#footerLogo').innerHTML = UI.logo();
+  // Newspaper dateline: today's date in the masthead.
+  $('#dateline').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase() + ' · No. 001 · PRICE ' + UI.eur(UI.BASE_PRICE);
   $('#accountLink').innerHTML = UI.icons.user;
   $('#bagLink').insertAdjacentHTML('afterbegin', UI.icons.bag);
 

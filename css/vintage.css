@@ -1,0 +1,51 @@
+/* ============ Vintage photography ============
+ * Archive photos (weaver, ledger) are shown as old prints: a paper mount, a soft
+ * drop shadow and a slight tilt. Modern product photography is "hand-tinted" so
+ * the t-shirt colours stay readable but match the printed page: muted colour,
+ * warm sepia, film grain and a vignette. */
+
+/* ---- Archive prints ---- */
+.np-photo { margin: 0; }
+.np-photo img {
+  width: 100%; height: auto; display: block;
+  box-shadow: 0 1px 1px rgba(0,0,0,.25), 3px 6px 16px rgba(40,28,12,.28);
+  filter: sepia(.12) contrast(1.02);
+}
+.np-photo figcaption { font-size: 12px; font-style: italic; color: var(--muted); margin-top: 10px; }
+.np-photo.tilt img { transform: rotate(1.2deg); }
+/* The aged box print carries its own worn paper edge; a rectangular shadow would expose the JPEG frame. */
+.split-media.np-photo img { box-shadow: none; }
+.front-photo img { filter: sepia(.12) contrast(1.04); mix-blend-mode: normal; box-shadow: 0 1px 1px rgba(0,0,0,.25), 3px 6px 16px rgba(40,28,12,.28); }
+
+/* Size engine: headline beside the ledger photo. */
+.np-lead { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-bottom: 44px; }
+.np-lead .np-head { margin: 0; }
+.np-lead .np-title { font-size: clamp(44px, 5vw, 76px); }
+/* Manifesto: two archive prints side by side. */
+.np-spread { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; margin: 8px 0 48px; }
+
+/* ---- Hand-tinted modern photos ---- */
+/* .stage-photo is already absolutely positioned (views.css), so it must not be listed here. */
+.product-photo, .line-img { position: relative; }
+.product-photo img, .line-img img {
+  filter: sepia(.38) saturate(.62) contrast(1.06) brightness(.97);
+}
+/* Grain + vignette laid over the photo. Multiply keeps it ink-like. */
+.product-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: var(--grain), radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(52,36,16,.38) 100%);
+  background-size: 160px 160px, 100% 100%;
+  mix-blend-mode: multiply;
+}
+/* Configurator keeps truer colour (customers judge the shade here), with only a light warmth. */
+.stage-photo img { filter: sepia(.16) saturate(.85) contrast(1.03); }
+.stage-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: var(--grain), radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(52,36,16,.22) 100%);
+  background-size: 160px 160px, 100% 100%; mix-blend-mode: multiply;
+}
+
+@media (max-width: 900px) {
+  .np-lead, .np-spread { grid-template-columns: 1fr; gap: 24px; }
+  .np-photo.tilt img { transform: rotate(.8deg); }
+}

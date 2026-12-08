@@ -7,19 +7,26 @@
   <meta name="description" content="T-shirts made to your exact measurements. Enter your measurements, pick a colour and fit.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/views.css">
   <link rel="stylesheet" href="css/commerce.css">
+  <link rel="stylesheet" href="css/newspaper.css">
+  <link rel="stylesheet" href="css/editorial.css">
+  <link rel="stylesheet" href="css/size-engine.css">
+  <link rel="stylesheet" href="css/vintage.css">
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <nav class="nav-left">
-        <a href="#/" data-scroll="collection">Shop</a>
-        <a href="#/create">Create</a>
+      <a href="#/" class="brand" aria-label="Made to Measure, home"><span id="brandLogo"></span><span class="wordmark">Made to Measure</span></a>
+      <p class="dateline" id="dateline"></p>
+      <nav class="nav-main">
+        <a href="#/" data-scroll="collection" data-route="home">Shop</a>
+        <a href="#/create" data-route="create">Your fit</a>
+        <a href="#/size-engine" data-route="size-engine">Size engine</a>
+        <a href="#/manifesto" data-route="manifesto">Manifesto</a>
       </nav>
-      <a href="#/" class="brand" aria-label="Home" id="brandLogo"></a>
       <nav class="nav-right">
         <a href="#/account" class="icon-btn" aria-label="My account" id="accountLink"></a>
         <a href="#/bag" class="icon-btn bag" aria-label="Bag" id="bagLink"><span class="badge" id="bagCount" hidden>0</span></a>
@@ -46,6 +53,10 @@
   <script src="js/views/landing.js"></script>
   <script src="js/views/configurator-steps.js"></script>
   <script src="js/views/configurator.js"></script>
+  <script src="js/sizing.js"></script>
+  <script src="js/size-map.js"></script>
+  <script src="js/views/size-engine.js"></script>
+  <script src="js/views/manifesto.js"></script>
   <script src="js/views/account.js"></script>
   <script src="js/views/cart.js"></script>
   <script src="js/views/checkout.js"></script>
