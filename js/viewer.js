@@ -15,8 +15,10 @@ const Viewer = (() => {
   ];
   const DEG_PER_PX = 0.55;
 
-  function src(gender, fit, colour, angle = 'front') {
-    return `assets/turntable/${gender}-${fit.sleeve || 'short'}-${fit.ease || 'regular'}-${fit.length || 'regular'}-${angle}-${colour}.jpg`;
+  // Cutout frames (transparent background, see tools/cutout_turntable.py) sit on the
+  // factory backdrop drawn by CSS; the studio .jpg is the fallback.
+  function src(gender, fit, colour, angle = 'front', ext = 'webp') {
+    return `assets/turntable/${gender}-${fit.sleeve || 'short'}-${fit.ease || 'regular'}-${fit.length || 'regular'}-${angle}-${colour}.${ext}`;
   }
   const wrap = d => ((d % 360) + 360) % 360;
 
@@ -79,12 +81,11 @@ const Viewer = (() => {
       if (k === key) return;
       key = k;
       const urls = FRAMES.map(f => src(state.gender, state.fit, state.colour, f.angle));
-      Promise.all(urls.map(u => new Promise(res => {
-        const im = new Image();
-        im.onload = () => res(u);
-        im.onerror = () => res(UI.studio(state.gender, state.colour)); // shot not produced yet
-        im.src = u;
-      }))).then(ready => {
+      const tryLoad = u => new Promise((ok, fail) => { const im = new Image(); im.onload = () => ok(u); im.onerror = fail; im.src = u; });
+      Promise.all(urls.map(u => tryLoad(u)
+        .catch(() => tryLoad(u.replace(/\.webp$/, '.jpg')))     // no cutout yet: studio frame
+        .catch(() => UI.studio(state.gender, state.colour))      // shot not produced yet
+      )).then(ready => {
         if (k !== key) return;
         ready.forEach((u, i) => { imgs[i].src = u; imgs[i].alt = `Model wearing the t-shirt, ${FRAMES[i].label.toLowerCase()} view`; });
         el.classList.add('ready');
