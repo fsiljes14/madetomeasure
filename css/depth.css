@@ -1,0 +1,96 @@
+/* ============ Depth stage — front page hero ============
+ * A tall section with a sticky 100svh scene. The scene is a framed print as wide as the
+ * page's content column, sitting under the masthead on the paper. Inside it the planes are
+ * stacked far to near: hall → headline → copy → model; js/views/depth-stage.js moves each
+ * at its own rate. The frame is a size container, so the composition is laid out in
+ * cqw/cqh and scales with the print, not the window. */
+/* Lenis does the smoothing while it runs; native smooth scroll would fight it. */
+html.lenis { scroll-behavior: auto; }
+/* Pulled up under the sticky masthead so the pin fills the window from the first frame. */
+.depth { position: relative; height: 400svh; margin-top: calc(-1 * var(--mast, 72px)); }
+.depth-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.depth [data-layer] { will-change: transform, opacity; }
+
+.depth-frame {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  top: calc(var(--mast, 72px) + 18px); bottom: 18px; width: min(1192px, calc(100% - 48px));
+  overflow: hidden; background: #1B1814; container-type: size;
+  box-shadow: 0 1px 1px rgba(0,0,0,.25), 3px 8px 22px rgba(40,28,12,.3);
+}
+.depth-layer { position: absolute; inset: 0; pointer-events: none; }
+
+/* Far: the workshop hall, a little out of focus (depth of field). It runs taller than the
+ * frame so its upward drift never uncovers the bottom edge; the loop writes its filter. */
+.depth-layer[data-layer="hall"] { inset: -2% 0 -10%; transform-origin: 50% 55%; }
+.depth-layer[data-layer="hall"] img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.depth-layer[data-layer="hall"]::after { /* grain and vignette over the hall only */
+  content: ""; position: absolute; inset: 0;
+  background: var(--grain), radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(20,14,8,.55) 100%);
+  background-size: 160px 160px, 100% 100%;
+}
+
+/* Headline: behind the model, so the shirt passes in front of the last word. */
+.depth-title {
+  position: absolute; left: 4cqw; top: 8cqh; margin: 0; transform-origin: 0 0;
+  font-family: var(--display); font-weight: 400; text-transform: uppercase;
+  font-size: min(14cqw, 23cqh); line-height: .86; white-space: nowrap;
+  color: #F4EFE3; text-shadow: 0 2px 30px rgba(0,0,0,.45);
+}
+
+/* Side copy, bottom left, in the masthead's label face. */
+.depth-copy { position: absolute; left: 4cqw; bottom: 6cqh; width: min(260px, 26cqw); color: #F4EFE3; }
+.depth-copy p {
+  margin: 0; padding: 10px 0; border-bottom: 1px solid rgba(244,239,227,.35);
+  font-family: var(--label); font-size: 15px; letter-spacing: .12em; text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0,0,0,.6);
+}
+.depth-copy p:first-child { border-top: 2px solid rgba(244,239,227,.8); }
+/* Paper-filled so the red ink reads over the dark hall (the shared stamp multiplies onto paper). */
+.depth-stamp { position: absolute; left: calc(100% + 28px); bottom: 4px; background: #F4EFE3; mix-blend-mode: normal; opacity: .94; }
+
+/* Near: the model in the shirt, standing on the frame's bottom edge (the photos are cut
+ * at the thigh, so the edge grounds him). Box = the frames' 560×1024 canvas. */
+.depth-model {
+  --h: 96cqh;
+  position: absolute; bottom: 0; height: var(--h); width: calc(var(--h) * 560 / 1024);
+  left: calc(74cqw - var(--h) * 280 / 1024); transform-origin: 50% 100%;
+}
+.depth-model img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  filter: sepia(.2) saturate(.85) contrast(1.03) drop-shadow(0 18px 26px rgba(20,14,8,.5));
+}
+.depth-model img.mirror { transform: scaleX(-1); }
+
+/* Tailor's lines, drawn in chalk over the shirt; --draw (1 → 0) is written by the loop. */
+.depth-measures { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 3; }
+.depth-measures g { opacity: 0; }
+.depth-measures line { stroke: #F4EFE3; stroke-width: 3; stroke-linecap: round; }
+.depth-measures .m-line { stroke-dasharray: 1; stroke-dashoffset: var(--draw, 1); filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+.depth-measures text { fill: #F4EFE3; paint-order: stroke; stroke: rgba(20,14,8,.55); stroke-width: 4px; }
+.depth-measures .m-label { font-family: var(--label); font-size: 22px; letter-spacing: .14em; text-transform: uppercase; }
+.depth-measures .m-value { font-family: var(--display); font-size: 34px; }
+
+.depth-cue {
+  position: absolute; left: 0; right: 0; bottom: 3cqh; margin: 0; text-align: center;
+  font-family: var(--label); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #F4EFE3;
+}
+
+/* The apron is the next section's paper: it climbs over the scene and hands straight over. */
+.depth-apron {
+  position: absolute; inset: 0; transform: translate3d(0, 100vh, 0); padding-top: 14px;
+  background-color: var(--bg); background-image: var(--grain); background-size: 160px 160px;
+}
+.depth-apron::before { /* the masthead's double print rule on the leading edge */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+  border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.depth-apron .container { max-width: 1240px; }
+
+@media (max-width: 760px) {
+  .depth { height: 320svh; }
+  .depth-frame { width: calc(100% - 32px); top: calc(var(--mast, 100px) + 12px); bottom: 12px; }
+  .depth-title { top: 5cqh; font-size: 17.5cqw; }
+  /* Off-centre to the left, so the right-hand labels fit inside the frame. */
+  .depth-model { --h: 74cqh; left: calc(44cqw - var(--h) * 280 / 1024); }
+  .depth-copy { display: none; }
+}

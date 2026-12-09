@@ -1,4 +1,4 @@
-/* Landing — newspaper front page: headline hero with spec strip, the collection
+/* Landing — newspaper front page: depth-stage hero (js/views/depth-stage.js), spec strip, the collection
  * (model photography), how it works, size engine and manifesto teasers. */
 window.Views = window.Views || {};
 
@@ -21,22 +21,7 @@ Views.landing = root => {
   const products = filter => COLORS.map(c => product(c, filter)).join('');
 
   root.innerHTML = `
-    <section class="front">
-      <div class="container">
-        <div class="front-top">
-          <h1 class="front-headline">You are<br>not a size.</h1>
-          <div class="front-side">
-            <p>Made-to-Measure<br>T-Shirts.</p>
-            <p>Cut to Your<br>Measurements.</p>
-            <p>Sewn One<br>by One.</p>
-            <span class="stamp front-stamp">Made to<br>Measure<small>Est. 2026</small></span>
-          </div>
-          <figure class="front-photo">
-            <img src="assets/vintage/weaver.jpg" alt="An old weaver in a beret working at a wooden loom">
-            <figcaption>At the loom. Cloth was always made by hands that knew who it was for.</figcaption>
-          </figure>
-        </div>
-
+    ${DepthStage.markup(`
         <div class="front-strip">
           <div class="strip-brand">The<br>Made to<br>Measure</div>
           <dl class="strip-specs">
@@ -48,9 +33,7 @@ Views.landing = root => {
           <div class="strip-tees">${COLORS.map(c => `
             <a href="#/create/${c.key}">${tee(c.hex)}<span>${c.name} <b>${eur(BASE_PRICE)}</b></span></a>`).join('')}</div>
           <a class="btn btn-red strip-cta" href="#/create">Find <br>your fit <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
+        </div>`)}
 
     <section class="section" id="collection">
       <div class="container">
@@ -129,4 +112,6 @@ Views.landing = root => {
     $$('#colFilter button', root).forEach(x => x.classList.toggle('on', x === b));
     root.querySelector('#products').innerHTML = products(b.dataset.v);
   });
+
+  return DepthStage.mount(root); // teardown: stops the scroll loop when leaving the page
 };

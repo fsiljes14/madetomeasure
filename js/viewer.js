@@ -121,5 +121,6 @@ const Viewer = (() => {
     return { set(next) { state = next; load(); } };
   }
 
-  return { mount, src };
+  // FRAMES and bracket are shared with the front-page depth stage, which turns the model by scroll.
+  return { mount, src, FRAMES, bracket };
 })();

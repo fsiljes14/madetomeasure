@@ -37,7 +37,7 @@
   // In-page section links (they must not fight the hash router).
   let pendingScroll = null;
   function scrollToSection(id) {
-    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }));
+    requestAnimationFrame(() => { const el = document.getElementById(id); el && Scroll.scrollTo(el); });
   }
   document.addEventListener('click', e => {
     const link = e.target.closest('[data-scroll]');

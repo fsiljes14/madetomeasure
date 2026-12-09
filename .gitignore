@@ -12,3 +12,4 @@ WhatsApp Image *.jpeg
 __pycache__/
 *.pyc
 .claude/
+ai-studio-skill/
