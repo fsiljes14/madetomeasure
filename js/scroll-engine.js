@@ -56,11 +56,23 @@ window.Scroll = (() => {
     return () => subscribers.delete(fn);
   }
 
+  /** Run fn(time) every frame (for scenes that animate on their own, like the 3D factory). */
+  function onFrame(fn) {
+    subscribers.add(fn);
+    return () => subscribers.delete(fn);
+  }
+
+  /** Jump straight to y (px), keeping Lenis's own target in step with the page. */
+  function jump(y) {
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo(0, y);
+  }
+
   /** In-page links glide through Lenis when it's running, else native smooth scroll. */
   function scrollTo(el) {
     if (lenis) lenis.scrollTo(el, { duration: 1.4 });
     else el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
   }
 
-  return { clamp, lerp, range, easeOutCubic, smoothstep, start, stop, drive, scrollTo };
+  return { clamp, lerp, range, easeOutCubic, smoothstep, start, stop, drive, onFrame, jump, scrollTo };
 })();

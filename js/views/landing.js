@@ -1,5 +1,6 @@
-/* Landing — newspaper front page: depth-stage hero (js/views/depth-stage.js), spec strip, the collection
- * (model photography), how it works, size engine and manifesto teasers. */
+/* Landing — newspaper front page: 3D factory hero (js/views/factory-stage.js, with the
+ * layered depth stage as fallback), spec strip, the collection (model photography),
+ * how it works, size engine and manifesto teasers. */
 window.Views = window.Views || {};
 
 Views.landing = root => {
@@ -20,8 +21,8 @@ Views.landing = root => {
   };
   const products = filter => COLORS.map(c => product(c, filter)).join('');
 
-  root.innerHTML = `
-    ${DepthStage.markup(`
+  // The spec strip rides under the hero, whichever hero this browser gets.
+  const strip = `
         <div class="front-strip">
           <div class="strip-brand">The<br>Made to<br>Measure</div>
           <dl class="strip-specs">
@@ -33,7 +34,12 @@ Views.landing = root => {
           <div class="strip-tees">${COLORS.map(c => `
             <a href="#/create/${c.key}">${tee(c.hex)}<span>${c.name} <b>${eur(BASE_PRICE)}</b></span></a>`).join('')}</div>
           <a class="btn btn-red strip-cta" href="#/create">Find <br>your fit <span aria-hidden="true">→</span></a>
-        </div>`)}
+        </div>`;
+  // 3D factory walk where WebGL and motion are welcome; the layered stage otherwise.
+  const Stage = FactoryStage.supported() ? FactoryStage : DepthStage;
+
+  root.innerHTML = `
+    ${Stage.markup(strip)}
 
     <section class="section" id="collection">
       <div class="container">
@@ -113,5 +119,5 @@ Views.landing = root => {
     root.querySelector('#products').innerHTML = products(b.dataset.v);
   });
 
-  return DepthStage.mount(root); // teardown: stops the scroll loop when leaving the page
+  return Stage.mount(root, strip); // teardown: stops the scroll loop (and the 3D scene) when leaving
 };
