@@ -1,0 +1,93 @@
+/* ============ World — the home page set inside the mill ============
+ * A fixed, full-window layer behind the page shows the 3D walk (js/views/world.js);
+ * every block of the page scrolls over it. Chapter cuttings float on the scene; the
+ * content rides on paper sheets. Until the 3D is up (and as the fallback) the layer
+ * shows the current scene's photograph flat. */
+body.in-world { background: #14100c; } /* overscroll shows the mill's dark, never bare paper */
+.world { position: fixed; inset: 0; z-index: 0; background: #14100c center / cover no-repeat; }
+.world-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease, ease); filter: sepia(.18) contrast(1.06) saturate(.95); }
+.world-canvas canvas { display: block; width: 100%; height: 100%; }
+.world.ready .world-canvas { opacity: 1; }
+.world-dark { position: absolute; inset: 0; background: #0e0a08; opacity: 0; } /* the flat fallback's dip */
+.world::after { /* grain and vignette over the whole scene */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--grain), radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(14,10,8,.6) 100%);
+  background-size: 160px 160px, 100% 100%;
+}
+.in-world #view > section { position: relative; z-index: 1; }
+.in-world .site-footer { position: relative; z-index: 1; margin-top: 0; background: var(--bg); }
+
+/* Chapter marks, I–V, fixed at the right edge; the current scene's is inked red. */
+.world-marks {
+  position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 2;
+  margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; pointer-events: none;
+}
+.world-marks li {
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--label); font-size: 11px; color: #F4EFE3;
+  border: 1px solid rgba(244,239,227,.5); background: rgba(14,10,8,.25); transition: background .3s, border-color .3s;
+}
+.world-marks li.on { background: var(--red); border-color: var(--red); }
+
+/* Hero: the headline straight on the scene. */
+.w-hero {
+  min-height: calc(100svh - var(--header-h)); padding: 0 6vw; display: grid; align-content: center;
+  color: #F4EFE3; text-shadow: 0 2px 30px rgba(0,0,0,.55);
+}
+.w-title {
+  margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(68px, 13vw, 210px); line-height: .86;
+}
+.w-standfirst { margin: 24px 0 0; max-width: 34ch; font-style: italic; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.4; }
+.w-cue {
+  position: absolute; left: 0; right: 0; bottom: 3svh; margin: 0; text-align: center;
+  font-family: var(--label); font-size: 12px; letter-spacing: .3em; text-transform: uppercase;
+}
+
+/* Chapter cuttings: newsprint floating on the scene, alternating sides. */
+.w-chapter { min-height: 110svh; padding: 0 6vw; display: flex; align-items: center; }
+.w-chapter[data-scene="light"], .w-chapter[data-scene="ledger"] { justify-content: flex-end; }
+.w-cutting {
+  width: min(440px, 100%); padding: 22px 26px 24px;
+  background-color: var(--surface); background-image: var(--grain); background-size: 160px 160px;
+  border-top: 4px double var(--rule); box-shadow: 0 1px 1px rgba(0,0,0,.25), 6px 14px 34px rgba(0,0,0,.45);
+}
+.w-kicker { margin: 0 0 8px; font-family: var(--label); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+.w-kicker span { color: var(--ink); }
+.w-headline { margin: 0 0 10px; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(30px, 3.4vw, 46px); line-height: .95; }
+.w-dek { margin: 0; font-style: italic; font-size: 17px; line-height: 1.45; color: var(--ink-2); }
+.w-cutting .btn { margin-top: 18px; }
+
+/* Content bands: the page's sections on paper sheets, with the mill around them. */
+.w-band { padding: 6svh 0 16svh; }
+.container.sheet {
+  max-width: 1240px; padding: 44px clamp(20px, 4vw, 52px) 48px;
+  background-color: var(--bg); background-image: var(--grain); background-size: 160px 160px;
+  box-shadow: 0 1px 1px rgba(0,0,0,.3), 8px 18px 44px rgba(0,0,0,.5);
+}
+.w-band .front-strip { border-top: 2px solid var(--rule); }
+.w-band .np-head { margin-bottom: 30px; }
+.w-band.how .np-h2 { margin: 4px 0 34px; }
+.w-band.teasers { padding-bottom: 8svh; }
+.w-band .teaser { box-shadow: 8px 18px 44px rgba(0,0,0,.45); }
+.split-sheet .split { padding: 8px 0 36px; max-width: none; }
+.split-sheet .promises { padding: 30px 0 4px; border-bottom: 0; }
+.w-close { min-height: 100svh; padding: 0 6vw; display: grid; place-items: center; text-align: center; }
+.w-close .w-cutting { width: min(520px, 100%); }
+
+/* Reveals: cuttings and sheets ease up the first time they're seen. */
+.in-world [data-reveal] { opacity: 0; transform: translate3d(0, 32px, 0); transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); }
+.in-world [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .in-world [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+@media (max-width: 760px) {
+  .world-marks { display: none; } /* no free margin on a phone: they'd sit on the sheets */
+  .w-hero { padding: 0 20px; }
+  .w-title { font-size: 19vw; }
+  .w-chapter { min-height: 90svh; padding: 0 16px; }
+  .w-cutting { padding: 18px 18px 20px; }
+  .w-dek { font-size: 15px; }
+  .container.sheet { width: calc(100% - 24px); padding: 28px 18px 32px; }
+}

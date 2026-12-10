@@ -1,9 +1,9 @@
-/* The factory walk: one 3D photo scene per chapter (photo-scene.js), a camera that
- * moves through each as the visitor scrolls, and a dip through darkness between
- * photographs — the outgoing scene keeps pushing in as it darkens, the next one is
- * already moving as it emerges. Dust drifts in 3D in front of every scene.
- * Chapters (and their scroll windows) come from FactoryStage.CHAPTERS.
- * Loaded on demand by js/views/factory-stage.js; mount() returns a teardown. */
+/* The 3D world behind the home page: one 3D photo scene per chapter (photo-scene.js),
+ * a camera that moves through each as the visitor scrolls, and a dip through darkness
+ * between photographs — the outgoing scene keeps pushing in as it darkens, the next
+ * one is already moving as it emerges. Dust drifts in 3D in front of every scene.
+ * Where the walk is comes from the page (js/views/world.js passes a timeline).
+ * Loaded on demand; mount() returns a teardown. */
 import * as THREE from 'three';
 import { photoScene, LENS } from './photo-scene.js';
 
@@ -18,7 +18,6 @@ const MOVES = {
   ledger: { from: [0, 0.2, -0.1],     to: [0.04, 0.02, -0.9],  look: [0, -0.45, -6] },     // lean over the table
   yarn:   { from: [0.3, 0, -0.1],     to: [-0.24, -0.04, -1.0],look: [-0.2, -0.12, -8] },  // past the looms to the yarn
 };
-const OVERLAP = 0.03; // half-width of each dip between chapters, in scroll progress
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -54,9 +53,10 @@ function dust(phone) {
   return { points, update };
 }
 
-/** host: the element the canvas fills. stage: the tall pinned section that drives progress. */
-export async function mount(host, stage) {
-  const chapters = FactoryStage.CHAPTERS.filter(c => c.scene);
+/** host: the element the canvas fills. keys: the scenes, in walk order.
+ * timeline(): { i, t, dark } — current scene index, progress through it (0–1), and
+ * how dark the dip at a seam is (0–1). */
+export async function mount(host, keys, timeline) {
   const phone = matchMedia('(max-width: 760px)').matches;
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.5 : 2));
@@ -66,7 +66,7 @@ export async function mount(host, stage) {
   const manager = new THREE.LoadingManager();
   const loaded = new Promise((ok, fail) => { manager.onLoad = ok; manager.onError = url => fail(new Error(`missing ${url}`)); });
   const loader = new THREE.TextureLoader(manager);
-  const scenes = chapters.map(c => photoScene(loader, c.scene, phone));
+  const scenes = keys.map(key => photoScene(loader, key, phone));
   const motes = dust(phone);
 
   const camera = new THREE.PerspectiveCamera(LENS.fov, 1, 0.05, 60);
@@ -97,30 +97,18 @@ export async function mount(host, stage) {
 
   const lookAt = new THREE.Vector3();
   /** Pose cam for chapter i at local progress t (may run a little past 0–1 in a dissolve). */
+  const to = new THREE.Vector3();
   const pose = (cam, i, t) => {
-    const m = MOVES[chapters[i].scene];
-    const k = clamp(t, -0.25, 1.25);
-    cam.position.set(...m.from).lerp(new THREE.Vector3(...m.to), k);
+    const m = MOVES[keys[i]];
+    cam.position.set(...m.from).lerp(to.set(...m.to), clamp(t, 0, 1));
     cam.lookAt(lookAt.set(...m.look));
   };
-  const local = (i, p) => { const [a, b] = chapters[i].at; return (p - a) / (b - a); };
 
   const frame = time => {
-    const rect = stage.getBoundingClientRect();
-    if (rect.bottom < 0 || rect.top > innerHeight) return; // off screen: no GPU work
-    const p = clamp(-rect.top / Math.max(1, rect.height - innerHeight), 0, 1);
-    let i = chapters.findIndex(c => p < c.at[1]);
-    if (i < 0) i = chapters.length - 1;
+    const { i, t, dark } = timeline();
     motes.update(time);
-
-    // Darkness peaks exactly on the seam between chapters, so each scene leaves into it
-    // and the next comes out of it.
-    const seams = chapters.slice(1).map(c => c.at[0]);
-    const near = Math.min(...seams.map(s => Math.abs(p - s)));
-    const dark = 1 - THREE.MathUtils.smoothstep(near, 0, OVERLAP);
-
     renderer.clear();
-    pose(camera, i, local(i, p));
+    pose(camera, i, t);
     scenes[i].add(motes.points);
     renderer.render(scenes[i], camera);
     if (dark > 0.001) {

@@ -1,6 +1,8 @@
-/* Landing — newspaper front page: 3D factory hero (js/views/factory-stage.js, with the
- * layered depth stage as fallback), spec strip, the collection (model photography),
- * how it works, size engine and manifesto teasers. */
+/* Landing — the newspaper front page set inside the mill (js/views/world.js): a 3D
+ * walk through the archive photographs fills the window behind the page, and the page
+ * scrolls over it. Each block names its scene with data-scene; chapter cuttings open
+ * each scene, and the content (spec strip, collection, how it works, teasers, box,
+ * promises) rides on paper sheets over it. */
 window.Views = window.Views || {};
 
 Views.landing = root => {
@@ -21,8 +23,19 @@ Views.landing = root => {
   };
   const products = filter => COLORS.map(c => product(c, filter)).join('');
 
-  // The spec strip rides under the hero, whichever hero this browser gets.
-  const strip = `
+  root.innerHTML = `
+    ${World.layers()}
+
+    <section class="w-hero" data-scene="hall">
+      <h1 class="w-title">You are<br>not a size.</h1>
+      <p class="w-standfirst">Made-to-measure t-shirts, cut to your three measures and sewn one by one.</p>
+      <p class="w-cue">Scroll to walk through the mill <span aria-hidden="true">↓</span></p>
+    </section>
+    ${World.chapter('hall')}
+
+    ${World.chapter('light')}
+    <section class="w-band" data-scene="light">
+      <div class="container sheet" data-reveal>
         <div class="front-strip">
           <div class="strip-brand">The<br>Made to<br>Measure</div>
           <dl class="strip-specs">
@@ -34,15 +47,13 @@ Views.landing = root => {
           <div class="strip-tees">${COLORS.map(c => `
             <a href="#/create/${c.key}">${tee(c.hex)}<span>${c.name} <b>${eur(BASE_PRICE)}</b></span></a>`).join('')}</div>
           <a class="btn btn-red strip-cta" href="#/create">Find <br>your fit <span aria-hidden="true">→</span></a>
-        </div>`;
-  // 3D factory walk where WebGL and motion are welcome; the layered stage otherwise.
-  const Stage = FactoryStage.supported() ? FactoryStage : DepthStage;
+        </div>
+      </div>
+    </section>
 
-  root.innerHTML = `
-    ${Stage.markup(strip)}
-
-    <section class="section" id="collection">
-      <div class="container">
+    ${World.chapter('hands')}
+    <section class="w-band" id="collection" data-scene="hands">
+      <div class="container sheet" data-reveal>
         <div class="np-head center">
           <p class="np-kicker">Section A · The Collection</p>
           <h2 class="np-title sm">Four colours. One size: yours.</h2>
@@ -55,9 +66,9 @@ Views.landing = root => {
       </div>
     </section>
 
-    <section class="section how" id="how">
-      <div class="container">
-        <div class="np-rule double"></div>
+    ${World.chapter('ledger')}
+    <section class="w-band how" id="how" data-scene="ledger">
+      <div class="container sheet" data-reveal>
         <h2 class="np-h2 center">Three steps. No sizes.</h2>
         <div class="np-cols three">
           <article><span class="np-num">01</span><h3>Measure once</h3>
@@ -70,8 +81,9 @@ Views.landing = root => {
       </div>
     </section>
 
-    <section class="teasers">
-      <div class="container teaser-grid">
+    ${World.chapter('yarn')}
+    <section class="w-band teasers" data-scene="yarn">
+      <div class="container teaser-grid" data-reveal>
         <a class="teaser" href="#/size-engine">
           <p class="np-kicker">Section B</p>
           <h3 class="np-title sm">The Size Engine</h3>
@@ -86,29 +98,34 @@ Views.landing = root => {
         </a>
       </div>
     </section>
-
-    <section class="split">
-      <figure class="split-media np-photo"><img src="assets/vintage/box.jpg" alt="Navy t-shirt folded in its box, in an old photograph" loading="lazy">
-        <figcaption>Fig. 3 — Folded in tissue, boxed to keep.</figcaption></figure>
-      <div class="split-copy">
-        <p class="np-kicker">Made to order</p>
-        <h2 class="np-title sm">Nothing is made until you order it.</h2>
-        <p>No overproduction, no unsold stock, no landfill. Every piece is cut for one person and arrives in a box made to keep.</p>
+    <section class="w-band" data-scene="yarn">
+      <div class="container sheet split-sheet" data-reveal>
+        <div class="split">
+          <figure class="split-media np-photo"><img src="assets/vintage/box.jpg" alt="Navy t-shirt folded in its box, in an old photograph" loading="lazy">
+            <figcaption>Fig. 3 — Folded in tissue, boxed to keep.</figcaption></figure>
+          <div class="split-copy">
+            <p class="np-kicker">Made to order</p>
+            <h2 class="np-title sm">Nothing is made until you order it.</h2>
+            <p>No overproduction, no unsold stock, no landfill. Every piece is cut for one person and arrives in a box made to keep.</p>
+          </div>
+        </div>
+        <div class="promises">
+          <div class="promises-grid">
+            <div><h4>Free remake</h4><p class="small">Not perfect? We remake it free, up to 60 days after delivery.</p></div>
+            <div><h4>Free shipping</h4><p class="small">Worldwide, shipped from Europe.</p></div>
+            <div><h4>Saved fit profile</h4><p class="small">Measure once. Reorder in any colour.</p></div>
+            <div><h4>Real people</h4><p class="small">Fit specialists on chat, 7 days a week.</p></div>
+          </div>
+        </div>
       </div>
     </section>
-
-    <section class="promises">
-      <div class="container promises-grid">
-        <div><h4>Free remake</h4><p class="small">Not perfect? We remake it free, up to 60 days after delivery.</p></div>
-        <div><h4>Free shipping</h4><p class="small">Worldwide, shipped from Europe.</p></div>
-        <div><h4>Saved fit profile</h4><p class="small">Measure once. Reorder in any colour.</p></div>
-        <div><h4>Real people</h4><p class="small">Fit specialists on chat, 7 days a week.</p></div>
-      </div>
-    </section>
-
-    <section class="cta-final">
-      <h2 class="np-title">Ready when you are.</h2>
-      <a class="btn btn-red" href="#/create">Find your fit <span aria-hidden="true">→</span></a>
+    <section class="w-close" data-scene="yarn">
+      <article class="w-cutting" data-reveal>
+        <p class="w-kicker"><span>No. VI</span> · Dispatch</p>
+        <h2 class="w-headline">Ready when you are.</h2>
+        <p class="w-dek">Folded in tissue, boxed to keep, shipped from Europe. Made for one person: you.</p>
+        <a class="btn btn-red" href="#/create">Find your fit <span aria-hidden="true">→</span></a>
+      </article>
     </section>`;
 
   // Collection filter: All / Women / Men.
@@ -119,5 +136,5 @@ Views.landing = root => {
     root.querySelector('#products').innerHTML = products(b.dataset.v);
   });
 
-  return Stage.mount(root, strip); // teardown: stops the scroll loop (and the 3D scene) when leaving
+  return World.mount(root); // teardown: stops the walk (and the 3D scene) when leaving
 };

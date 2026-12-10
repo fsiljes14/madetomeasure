@@ -16,7 +16,7 @@ from PIL import Image, ImageFilter
 
 SRC = 'assets/vintage'
 OUT = 'assets/scenes'
-# key -> source photo, in the walk's order (chapters: FactoryStage.CHAPTERS).
+# key -> source photo, in the walk's order (chapters: World.CHAPTERS in js/views/world.js).
 PHOTOS = {
     'hall': 'Vintage Textile Mill Workshop with Looms-5.png',
     'light': 'Vintage Textile Workshop Weaver-4.png',
